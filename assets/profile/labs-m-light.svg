@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="430" viewBox="0 0 480 430">
+<style>
+@keyframes appear{from{opacity:.15}to{opacity:1}}.appear{animation:appear .9s ease-out both}
+@keyframes pulse{50%{opacity:.68}}.pulse{animation:pulse 2.4s ease-in-out infinite}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="frame"><rect x="0" y="0" width="480" height="430" rx="18" fill="white" stroke="none" stroke-width="1"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect x="0" y="0" width="480" height="430" rx="0" fill="#F4F1EC" stroke="none" stroke-width="1"/><circle cx="30" cy="44" r="6" fill="#3F5FC4" stroke="none" stroke-width="1"/><text x="48" y="54" text-anchor="start" font-size="32" font-family="Georgia, Times New Roman, serif" fill="#26231F" font-style="normal" font-weight="400">My portfolio</text>
+<text x="24" y="90" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">Projects, code and learning resources</text>
+<g transform="translate(244 35)"><g class="pulse" style="animation-delay:0.0s"><text x="0" y="0" text-anchor="start" font-size="23" font-family="Segoe UI, Arial, sans-serif" fill="#3F5FC4" font-style="normal" font-weight="400">✦</text>
+</g></g><g transform="translate(270 60)"><g class="pulse" style="animation-delay:-0.7s"><text x="0" y="0" text-anchor="start" font-size="18" font-family="Segoe UI, Arial, sans-serif" fill="#3F5FC4" font-style="normal" font-weight="400">✦</text>
+</g></g><g transform="translate(253 73)"><g class="pulse" style="animation-delay:-1.4s"><text x="0" y="0" text-anchor="start" font-size="13" font-family="Segoe UI, Arial, sans-serif" fill="#3F5FC4" font-style="normal" font-weight="400">✦</text>
+</g></g><text x="24" y="169" text-anchor="start" font-size="26" font-family="Georgia, Times New Roman, serif" fill="#26231F" font-style="normal" font-weight="400">Explore my work in local AI,</text>
+<text x="24" y="204" text-anchor="start" font-size="26" font-family="Georgia, Times New Roman, serif" fill="#26231F" font-style="normal" font-weight="400">web development and education.</text>
+<rect x="24" y="240" width="158" height="36" rx="18" fill="#F4F1EC" stroke="#5E584F" stroke-width="1"/><text x="103.0" y="264" text-anchor="middle" font-size="18" font-family="Segoe UI, Arial, sans-serif" fill="#26231F" font-style="normal" font-weight="400">Local AI</text>
+<rect x="194" y="240" width="212" height="36" rx="18" fill="#F4F1EC" stroke="#5E584F" stroke-width="1"/><text x="300.0" y="264" text-anchor="middle" font-size="18" font-family="Segoe UI, Arial, sans-serif" fill="#26231F" font-style="normal" font-weight="400">Web applications</text>
+<rect x="24" y="289" width="214" height="36" rx="18" fill="#F4F1EC" stroke="#5E584F" stroke-width="1"/><text x="131.0" y="313" text-anchor="middle" font-size="18" font-family="Segoe UI, Arial, sans-serif" fill="#26231F" font-style="normal" font-weight="400">Learning resources</text>
+<g transform="translate(24 346)"><g class="pulse" style="animation-delay:0s"><rect x="0" y="0" width="432" height="60" rx="30" fill="#3F5FC4" stroke="none" stroke-width="1"/><text x="216.0" y="38" text-anchor="middle" font-size="22" font-family="Segoe UI, Arial, sans-serif" fill="white" font-style="normal" font-weight="700">Visit my portfolio →</text>
+</g></g></g></svg>

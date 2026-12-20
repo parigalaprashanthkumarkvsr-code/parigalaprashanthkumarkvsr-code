@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="562" viewBox="0 0 1200 562">
+<style>
+@keyframes appear{from{opacity:.15}to{opacity:1}}.appear{animation:appear .9s ease-out both}
+@keyframes pulse{50%{opacity:.68}}.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}.flow{animation:flow 1.2s linear infinite}@keyframes lift{10%,18%{transform:translateY(-6px)}25%,100%{transform:translateY(0)}}.lift{animation:lift 8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="frame"><rect x="0" y="0" width="1200" height="562" rx="18" fill="white" stroke="none" stroke-width="1"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect x="0" y="0" width="1200" height="562" rx="0" fill="#F4F1EC" stroke="none" stroke-width="1"/><circle cx="54" cy="58" r="6" fill="#3F5FC4" stroke="none" stroke-width="1"/><text x="72" y="68" text-anchor="start" font-size="32" font-family="Georgia, Times New Roman, serif" fill="#26231F" font-style="normal" font-weight="400">How I work</text>
+<text x="48" y="104" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">How I built a chatbot for my notes</text>
+<rect x="48" y="118" width="1104" height="150" rx="14" fill="#ECE7E0" stroke="none" stroke-width="1"/><text x="82" y="180" text-anchor="start" font-size="37" font-family="Georgia, Times New Roman, serif" fill="#26231F" font-style="italic" font-weight="400">I want to ask my notes a question and see</text>
+<text x="82" y="230" text-anchor="start" font-size="37" font-family="Georgia, Times New Roman, serif" fill="#3F5FC4" font-style="italic" font-weight="400">the exact passage behind the answer.</text>
+<path d="M142 354H1030" stroke="#3F5FC4" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="6 8" class="flow"/><g transform="translate(48 294)"><g class="lift" style="animation-delay:-8s"><rect x="0" y="0" width="258" height="206" rx="14" fill="#FBF9F6" stroke="#3F5FC4" stroke-width="2"/><text x="80" y="69" text-anchor="start" font-size="29" font-family="Georgia, Times New Roman, serif" fill="#26231F" font-style="normal" font-weight="400">Prepare</text>
+<text x="23" y="128" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">Split documents into</text>
+<text x="23" y="157" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">short passages with</text>
+<text x="23" y="186" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">source references.</text>
+<circle cx="44" cy="60" r="22" fill="#3F5FC4" stroke="none" stroke-width="1"/><text x="44" y="67" text-anchor="middle" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="white" font-style="normal" font-weight="700">1</text>
+</g></g><g transform="translate(330 294)"><g class="lift" style="animation-delay:-6s"><rect x="0" y="0" width="258" height="206" rx="14" fill="#FBF9F6" stroke="#3F5FC4" stroke-width="2"/><text x="80" y="69" text-anchor="start" font-size="29" font-family="Georgia, Times New Roman, serif" fill="#26231F" font-style="normal" font-weight="400">Embed</text>
+<text x="23" y="128" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">Use Ollama to turn</text>
+<text x="23" y="157" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">each passage into a</text>
+<text x="23" y="186" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">vector for search.</text>
+<circle cx="44" cy="60" r="22" fill="#3F5FC4" stroke="none" stroke-width="1"/><text x="44" y="67" text-anchor="middle" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="white" font-style="normal" font-weight="700">2</text>
+</g></g><g transform="translate(612 294)"><g class="lift" style="animation-delay:-4s"><rect x="0" y="0" width="258" height="206" rx="14" fill="#FBF9F6" stroke="#3F5FC4" stroke-width="2"/><text x="80" y="69" text-anchor="start" font-size="29" font-family="Georgia, Times New Roman, serif" fill="#26231F" font-style="normal" font-weight="400">Retrieve</text>
+<text x="23" y="128" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">Find passages related</text>
+<text x="23" y="157" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">to the question with</text>
+<text x="23" y="186" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">ChromaDB.</text>
+<circle cx="44" cy="60" r="22" fill="#3F5FC4" stroke="none" stroke-width="1"/><text x="44" y="67" text-anchor="middle" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="white" font-style="normal" font-weight="700">3</text>
+</g></g><g transform="translate(894 294)"><g class="lift" style="animation-delay:-2s"><rect x="0" y="0" width="258" height="206" rx="14" fill="#FBF9F6" stroke="#3F5FC4" stroke-width="2"/><text x="80" y="69" text-anchor="start" font-size="29" font-family="Georgia, Times New Roman, serif" fill="#26231F" font-style="normal" font-weight="400">Answer</text>
+<text x="23" y="128" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">Use Llama 3.2 to</text>
+<text x="23" y="157" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">write a reply with</text>
+<text x="23" y="186" text-anchor="start" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="#5E584F" font-style="normal" font-weight="400">source citations.</text>
+<circle cx="44" cy="60" r="22" fill="#3F5FC4" stroke="none" stroke-width="1"/><text x="44" y="67" text-anchor="middle" font-size="20" font-family="Segoe UI, Arial, sans-serif" fill="white" font-style="normal" font-weight="700">4</text>
+</g></g></g></svg>
