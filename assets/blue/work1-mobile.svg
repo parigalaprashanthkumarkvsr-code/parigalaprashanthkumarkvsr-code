@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="305" viewBox="0 0 520 305">
+<style>
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes glow{50%{opacity:.22}}
+.bot{animation:float 4s ease-in-out infinite}.eyes{transform-origin:120px 103px;animation:blink 5s infinite}.dot{animation:glow 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="0" y="0" width="520" height="305" rx="22" fill="#EFF4FF" opacity="1"/>
+<text x="30" y="48" font-family="Courier New, monospace" font-weight="700" font-size="18" fill="#003DFF">02   /   FINANCE</text>
+<path d="M460 58l28 -28m-24 0h24v24" fill="none" stroke="#003DFF" stroke-width="4"/><text x="30" y="108" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="45" fill="#081E55">PriceInLogic</text>
+<text x="30" y="155" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#314B7C">A German-language market dashboard</text>
+<text x="30" y="186" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#314B7C">with a publishing desk for the</text>
+<text x="30" y="217" font-family="Arial, sans-serif" font-weight="400" font-size="23" fill="#314B7C">newsletter.</text>
+<text x="30" y="273" font-family="Arial, sans-serif" font-weight="600" font-size="21" fill="#003DFF">Next.js · FastAPI · PostgreSQL</text>
+
+</svg>

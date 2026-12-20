@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="215" viewBox="0 0 1200 215">
+<style>
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes glow{50%{opacity:.22}}
+.bot{animation:float 4s ease-in-out infinite}.eyes{transform-origin:120px 103px;animation:blink 5s infinite}.dot{animation:glow 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="0" y="0" width="1200" height="215" rx="22" fill="#EFF4FF" opacity="1"/>
+<text x="52" y="48" font-family="Courier New, monospace" font-weight="700" font-size="20" fill="#003DFF">03   /   EDUCATION</text>
+<path d="M1118 58l28 -28m-24 0h24v24" fill="none" stroke="#003DFF" stroke-width="4"/><text x="52" y="120" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="53" fill="#081E55">Healthcare AI</text>
+<text x="500" y="103" font-family="Arial, sans-serif" font-weight="400" font-size="27" fill="#314B7C">A study site with 36 chapters, 8 labs and a</text>
+<text x="500" y="139" font-family="Arial, sans-serif" font-weight="400" font-size="27" fill="#314B7C">searchable glossary of 107 terms.</text>
+<text x="52" y="175" font-family="Arial, sans-serif" font-weight="600" font-size="23" fill="#003DFF">Markdown · JavaScript · SVG</text>
+
+</svg>
