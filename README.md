@@ -7,9 +7,23 @@
 </picture>
 </p>
 
-## AI engineering projects
+## AI agents
 
-I’m a final-year computer science student in Kurnool, India, graduating in June 2027. I’m looking for entry-level AI engineering roles where I can build and evaluate models and the APIs around them.
+I’m a final-year computer science student in Kurnool, India, graduating in June 2027. I’m looking for entry-level AI engineering roles working on retrieval, tool use and evaluation.
+
+### [IT support agent](https://github.com/parigalaprashanthkumarkvsr-code/parigalaprashanthkumarkvsr-code/tree/main/projects/ai-agents#it-support-agent)
+
+A vague ticket like “It stopped working” should trigger a question. This Python agent compares the ticket with 24 examples across four support queues. It checks for a possible incident, retrieves a troubleshooting article or asks for clarification.
+
+### [Billing review agent](https://github.com/parigalaprashanthkumarkvsr-code/parigalaprashanthkumarkvsr-code/tree/main/projects/ai-agents#billing-review-agent)
+
+The agent compares invoices with orders and deliveries. Try `INV-103` to see it flag both an INR 800 price difference and a missing unit. If the order number is absent, it ranks candidate orders for a person to confirm.
+
+Both agents use fictional data and keep a read-only tool trace. The local policy works offline, with optional Ollama tool selection.
+
+[Run both agents](https://github.com/parigalaprashanthkumarkvsr-code/parigalaprashanthkumarkvsr-code/tree/main/projects/ai-agents#run-locally) · [Read the 20 tests](https://github.com/parigalaprashanthkumarkvsr-code/parigalaprashanthkumarkvsr-code/blob/main/projects/ai-agents/test_agents.py) · [Inspect the controller](https://github.com/parigalaprashanthkumarkvsr-code/parigalaprashanthkumarkvsr-code/blob/main/projects/ai-agents/engine.py)
+
+## Other AI projects
 
 ### [Digit Audit](https://github.com/parigalaprashanthkumarkvsr-code/parigalaprashanthkumarkvsr-code/tree/main/projects/digit-audit) · Machine learning
 

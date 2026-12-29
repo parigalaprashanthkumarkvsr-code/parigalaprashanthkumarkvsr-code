@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent desk • Prashanth Kumar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#102548;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:32px 24px}header,nav,.row{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #ced8e7;padding-bottom:22px}
+header b{font-size:17px}header span{font-size:13px;color:#405573}header i{background:#1547d3;color:white;padding:7px 9px;border-radius:10px;font:bold 15px monospace;margin-right:9px}
+h1{font-size:clamp(36px,6vw,54px);letter-spacing:-.05em;margin:30px 0 0}p{margin:4px 0 22px;color:#50627c}nav{gap:6px;margin:22px 0}
+button,select,textarea{font:inherit;border:1px solid #cfdaed;background:white;border-radius:10px;padding:11px 15px;color:inherit;max-width:100%}
+button{font-weight:600;cursor:pointer}button:hover{border-color:#2457d2}button[aria-pressed=true]{background:#142d56;color:white}button:disabled{opacity:.6}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:20px;align-items:start}
+article{background:white;border:1px solid #dce3ef;border-radius:18px;padding:25px;box-shadow:0 6px 30px #1f477806;min-width:0}
+small,label{display:block;color:#415777;font-size:13px;font-weight:600;margin-bottom:8px}
+small{text-transform:uppercase;color:#214bc1;letter-spacing:.1em;font-size:11px}
+select,textarea{display:block;width:100%;background:#f8faff;margin-bottom:16px}textarea{resize:vertical;min-height:92px}
+#go{background:#1b4fd6;color:white;width:100%;border:none;margin:10px 0}
+h2{margin:0 0 7px;font-size:25px;letter-spacing:-.03em}h3{font-size:16px;margin:20px 0 8px}
+.note{font-size:13px;color:#576b87;margin:8px 0 0}details{padding:12px 0;border-top:1px solid #e3e9f1;font-size:14px}summary{cursor:pointer;font-weight:600}summary span{float:right;color:#546c8a;font-weight:400;font-size:13px}
+dl{margin:8px 0 0;background:#f1f5fc;border-radius:9px;padding:11px;font-size:13px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+dt{color:#53678a}dd{margin:0;overflow-wrap:anywhere}#warning{color:#995000;font-size:14px} [hidden]{display:none!important}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:22px 15px}article{padding:19px}nav button{font-size:14px;flex:1;padding:12px 6px}h1{margin-top:18px}}
+</style>
+<main>
+<header><b><i>PK</i> Prashanth Kumar</b><span id="mode"></span></header>
+<h1>Agent desk</h1>
+<p>Follow a support ticket or invoice from the first check to the human handoff.</p>
+<nav aria-label="Select agent"><button id="support">IT support</button><button id="billing">Billing review</button></nav>
+<div class="grid">
+<article>
+<small id="tag"></small><h2 id="heading"></h2><p id="intro"></p>
+<label for="samples">Sample case</label><select id="samples"></select>
+<div id="edit"><label for="query">Ticket details</label><textarea id="query" maxlength="600"></textarea></div>
+<label id="modelOption"><input type="checkbox" id="model"> Use local Ollama for tool selection</label>
+<button id="go">Run agent →</button><p class="note" id="note"></p>
+</article>
+<article aria-live="polite"><small>Recommendation</small><h2 id="status"></h2><p id="action"></p>
+<div id="warning"></div><h3 id="count"></h3><div id="trace"></div></article>
+</div></main>
+<script>
+const data=/*SAMPLES*/null;
+const $=id=>document.getElementById(id);
+const replay=Boolean(data && Object.values(data.support)[0]);
+let kind="support",version=0;
+const title=s=>s.replaceAll("_"," ").replace(/^./,x=>x.toUpperCase());
+const names=["Matched invoice","Previously posted","Delivery and price differences","Missing order number","Different vendor","Extra units"];
+$("mode").textContent=replay?"Recorded runs / 12 samples":"Local Python / Read-only";
+$("modelOption").hidden=replay;
+$("note").textContent=replay?"Recorded Python runs on fictional data. Open a tool to inspect its output.":"Use fictional data only. No tickets, payments or account changes are submitted.";
+function show(r){
+ $("status").textContent=r.status;$("action").textContent=r.action;$("warning").textContent=r.warnings.join(" ");
+ $("count").textContent=r.trace.length ? "Tool calls ("+r.trace.length+")" : "";
+ $("trace").replaceChildren();
+ r.trace.forEach((step,i)=>{
+  let d=document.createElement("details"),s=document.createElement("summary"),v=document.createElement("span"),dl=document.createElement("dl");
+  s.textContent=(i+1)+". "+title(step.tool);v.textContent=step.via;s.append(v);d.append(s,dl);
+  for(const [k,result] of Object.entries(step.result)){
+   let t=document.createElement("dt"),x=document.createElement("dd");t.textContent=title(k);x.textContent=result===null?"None":String(result);dl.append(t,x);
+  }
+  d.open=i===0;$("trace").append(d);
+ });
+}
+function reset(){
+ version++;$("go").disabled=false;show({status:"Ready",action:"Run the agent to inspect its decision.",trace:[],warnings:[]});
+}
+function sample(){
+ $("query").value=$("samples").value;reset();if(replay)execute();
+}
+function choose(k){
+ kind=k;const it=k==="support";$("support").setAttribute("aria-pressed",it);$("billing").setAttribute("aria-pressed",!it);
+ $("heading").textContent=it?"IT support triage":"Invoice review";
+ $("tag").textContent=it?"Agent 01 / Service desk":"Agent 02 / Procurement";
+ $("intro").textContent=it?"Identify the service, check active incidents and suggest the next step.":"Compare the invoice with its purchase order and delivery record. Amounts in the trace use paise.";
+ $("edit").hidden=!it||replay;$("go").hidden=replay;
+ $("samples").replaceChildren(...Object.keys(data[k]).map((q,i)=>new Option(it?q:q+" — "+names[i],q)));
+ if(!it)$("samples").selectedIndex=2;sample();
+}
+async function execute(){
+ const id=++version,query=kind==="support"?$("query").value:$("samples").value;
+ if(replay){show(data[kind][query]);return}
+ $("go").disabled=true;show({status:"Checking…",action:"Reading local evidence.",warnings:[],trace:[]});
+ try{
+  const r=await fetch("/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agent:kind,query,model:$("model").checked})});
+  const value=await r.json();if(id!==version)return;if(!r.ok)throw Error(value.error||"Invalid input.");show(value);
+ }catch(e){if(id===version)show({status:"Check input",action:e.message,warnings:[],trace:[]})}
+ finally{if(id===version)$("go").disabled=false}
+}
+$("support").onclick=()=>choose("support");$("billing").onclick=()=>choose("billing");
+$("samples").onchange=sample;$("query").oninput=reset;$("model").onchange=reset;$("go").onclick=execute;
+if(data)choose("support");else $("mode").textContent="Start python app.py or open Agent-Demo.html";
+</script></html>
