@@ -9,7 +9,7 @@
 
 ## AI agents
 
-I’m a final-year computer science student in Kurnool, India, graduating in June 2027. I’m looking for entry-level AI engineering roles working on retrieval, tool use and evaluation.
+I’m a final-year computer science student in Kurnool, India, graduating in June 2027. I use **OpenAI Codex** to build Python agents, write tests and debug tool calls. I’m looking for an entry-level AI engineering role focused on retrieval and agent evaluation.
 
 ### [IT support agent](https://github.com/parigalaprashanthkumarkvsr-code/parigalaprashanthkumarkvsr-code/tree/main/projects/ai-agents#it-support-agent)
 
@@ -22,6 +22,12 @@ The agent compares invoices with orders and deliveries. Try `INV-103` to see it 
 Both agents use fictional data and keep a read-only tool trace. The local policy works offline, with optional Ollama tool selection.
 
 [Run both agents](https://github.com/parigalaprashanthkumarkvsr-code/parigalaprashanthkumarkvsr-code/tree/main/projects/ai-agents#run-locally) · [Read the 20 tests](https://github.com/parigalaprashanthkumarkvsr-code/parigalaprashanthkumarkvsr-code/blob/main/projects/ai-agents/test_agents.py) · [Inspect the controller](https://github.com/parigalaprashanthkumarkvsr-code/parigalaprashanthkumarkvsr-code/blob/main/projects/ai-agents/engine.py)
+
+## Credentials and training
+
+- **AI Foundations** — OpenAI Academy
+- **Agents and Workflows** — OpenAI Academy
+- **SAP Joule Studio** — Introductory certificate
 
 ## Other AI projects
 
